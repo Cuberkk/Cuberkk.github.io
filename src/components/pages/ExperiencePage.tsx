@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import LabLinkedText from '@/components/LabLinkedText';
-import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { BookOpen, GraduationCap, Handshake, Trophy, Users, BriefcaseBusiness, type LucideIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { CardPageConfig } from '@/types/page';
 import { cardMarkdownComponents } from '@/components/pages/CardPage';
+import { getExperienceCardId } from '@/lib/experience';
 
 const categories: { name: string; short: string; icon: LucideIcon; description: string }[] = [
     { name: 'Education', short: 'Education', icon: GraduationCap, description: 'Education and academic training.' },
@@ -22,8 +23,42 @@ export default function ExperiencePage({ config }: { config: CardPageConfig }) {
     const buttons = useRef<(HTMLButtonElement | null)[]>([]);
     const present = categories.filter(category => config.items.some(item => (item.section || item.tags?.[0]) === category.name));
     const [selected, setSelected] = useState(present[0]?.name || 'Education');
-    const active = present.find(category => category.name === selected) || present[0];
+    const [targetId, setTargetId] = useState('');
+    const target = targetId ? config.items.find(item => getExperienceCardId(item.link) === targetId) : undefined;
+    const active = present.find(category => category.name === (target?.section || target?.tags?.[0] || selected)) || present[0];
     const items = config.items.filter(item => (item.section || item.tags?.[0]) === active?.name);
+
+    useEffect(() => {
+        const syncTarget = () => setTargetId(window.location.hash.slice(1));
+        syncTarget();
+        window.addEventListener('hashchange', syncTarget);
+        window.addEventListener('pageshow', syncTarget);
+        return () => {
+            window.removeEventListener('hashchange', syncTarget);
+            window.removeEventListener('pageshow', syncTarget);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (target) document.getElementById(targetId)?.scrollIntoView({ behavior: 'instant' });
+    }, [target, targetId]);
+
+    const selectCategory = (name: string) => {
+        if (target && name !== active?.name) {
+            window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+            setTargetId('');
+        }
+        setSelected(name);
+    };
+
+    const rememberCard = (event: MouseEvent<HTMLElement>, cardId: string) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target instanceof Element ? event.target.closest('a') : null;
+        if (getExperienceCardId(link?.getAttribute('href') ?? undefined) === cardId) {
+            window.history.replaceState(window.history.state, '', `#${cardId}`);
+        }
+    };
+
     const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
         let next = index;
         if (event.key === 'ArrowRight') next = (index + 1) % present.length;
@@ -32,7 +67,7 @@ export default function ExperiencePage({ config }: { config: CardPageConfig }) {
         else if (event.key === 'End') next = present.length - 1;
         else return;
         event.preventDefault();
-        setSelected(present[next].name);
+        selectCategory(present[next].name);
         buttons.current[next]?.focus();
     };
 
@@ -48,7 +83,7 @@ export default function ExperiencePage({ config }: { config: CardPageConfig }) {
                     {present.map((category, index) => {
                         const Icon = category.icon;
                         const isSelected = category.name === active?.name;
-                        return <button key={category.name} ref={element => { buttons.current[index] = element; }} id={`${id}-tab-${index}`} type="button" role="tab" aria-selected={isSelected} aria-controls={`${id}-panel`} tabIndex={isSelected ? 0 : -1} onKeyDown={event => onKeyDown(event, index)} onClick={() => setSelected(category.name)} className={`flex min-w-0 flex-col items-center gap-2 rounded-xl px-1 py-3 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isSelected ? 'bg-white text-primary shadow-sm dark:bg-neutral-800' : 'text-neutral-500 hover:bg-white/60 dark:hover:bg-neutral-800'}`}>
+                        return <button key={category.name} ref={element => { buttons.current[index] = element; }} id={`${id}-tab-${index}`} type="button" role="tab" aria-selected={isSelected} aria-controls={`${id}-panel`} tabIndex={isSelected ? 0 : -1} onKeyDown={event => onKeyDown(event, index)} onClick={() => selectCategory(category.name)} className={`flex min-w-0 flex-col items-center gap-2 rounded-xl px-1 py-3 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isSelected ? 'bg-white text-primary shadow-sm dark:bg-neutral-800' : 'text-neutral-500 hover:bg-white/60 dark:hover:bg-neutral-800'}`}>
                             <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${isSelected ? 'bg-accent/10 text-accent-dark dark:text-accent' : 'bg-neutral-100 text-neutral-500'}`}><Icon className="h-4 w-4" aria-hidden="true" /></span>
                             <span className="w-full truncate text-[10px] font-semibold sm:text-xs md:text-sm"><span className="md:hidden">{category.short}</span><span className="hidden md:inline">{category.name}</span></span>
                         </button>;
@@ -60,7 +95,8 @@ export default function ExperiencePage({ config }: { config: CardPageConfig }) {
                 <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-white/10 dark:bg-neutral-900">
                     {items.map((item, index) => {
                         const Icon = active.icon;
-                        return <article key={`${item.title}-${index}`} className="group relative grid grid-cols-[56px_minmax(0,1fr)] gap-3 border-b border-neutral-100 px-4 py-5 last:border-b-0 hover:bg-accent/[.035] sm:grid-cols-[64px_minmax(0,1fr)_auto] sm:gap-4 sm:px-5 dark:border-white/10">
+                        const cardId = getExperienceCardId(item.link);
+                        return <article key={`${item.title}-${index}`} id={cardId} onClickCapture={cardId ? event => rememberCard(event, cardId) : undefined} className={`group relative grid scroll-mt-20 grid-cols-[56px_minmax(0,1fr)] gap-3 border-b border-neutral-100 px-4 py-5 last:border-b-0 sm:grid-cols-[64px_minmax(0,1fr)_auto] sm:gap-4 sm:px-5 lg:scroll-mt-24 dark:border-white/10 ${cardId === targetId ? 'bg-accent/[.06]' : 'hover:bg-accent/[.035]'}`}>
                             <span className="absolute inset-y-3 left-0 w-0.5 scale-y-0 bg-accent transition-transform group-hover:scale-y-100" />
                             <span className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-neutral-200 sm:h-16 sm:w-16 dark:border-white/10 ${item.logo ? 'bg-white p-1.5' : 'bg-neutral-50 text-accent-dark dark:text-accent'}`}>
                                 {item.logo ? <Image src={item.logo} alt="" width={64} height={64} className="h-full w-full object-contain" /> : <Icon className="h-5 w-5" aria-hidden="true" />}

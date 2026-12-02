@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import records from '@/../content/legacy-details.json';
 import { parseBibTeX } from '@/lib/bibtexParser';
 import { getBibtexContent, getPageConfig } from '@/lib/content';
-import type { PublicationPageConfig } from '@/types/page';
+import { getExperienceCardId } from '@/lib/experience';
+import type { CardPageConfig, PublicationPageConfig } from '@/types/page';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ legacy: s
 export default async function ResearchDetail({ params }: { params: Promise<{ legacy: string[] }> }) {
   const record = getRecord((await params).legacy);
   if (!record) notFound();
-  const back = record.kind === 'publication' ? '/publications/' : record.collection === 'selected_projects' ? '/projects/' : '/experience/';
+  const cardId = getExperienceCardId(record.permalink);
+  const back = record.kind === 'publication' ? '/publications/' : record.collection === 'selected_projects' ? '/projects/' : cardId ? `/experience/#${cardId}` : '/experience/';
+  const isReviewer = record.title === 'Reviewer';
+  const venueUrl = isReviewer && cardId
+    ? getPageConfig<CardPageConfig>('experience')?.items.find(item => getExperienceCardId(item.link) === cardId)?.subtitleLink
+    : undefined;
   const publicationConfig = record.kind === 'publication' && getPageConfig<PublicationPageConfig>('publications');
   const ieeeUrl = publicationConfig
     ? parseBibTeX(getBibtexContent(publicationConfig.source)).find(pub => pub.projectUrl === record.permalink)?.ieeeUrl
@@ -29,7 +35,17 @@ export default async function ResearchDetail({ params }: { params: Promise<{ leg
     <Link href={back} className="mb-8 inline-block text-xs font-semibold text-accent-dark dark:text-accent">← {record.kind === 'publication' ? 'Publications' : record.collection === 'selected_projects' ? 'Projects' : 'Experience'}</Link>
     <p className="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-accent-dark dark:text-accent">{record.collection.replace('_', ' ')}</p>
     <h1 className="mb-4 font-serif text-3xl font-bold leading-tight text-primary sm:text-4xl" dangerouslySetInnerHTML={{ __html: record.title }} />
-    <p className="mb-8 text-sm text-neutral-500" dangerouslySetInnerHTML={{ __html: record.venue || '' }} />
+    <p className={isReviewer ? 'mb-8 text-lg font-medium text-neutral-600' : 'mb-8 text-sm text-neutral-500'}>
+      {venueUrl ? (
+        <a
+          href={venueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent-dark underline underline-offset-4 dark:text-accent"
+          dangerouslySetInnerHTML={{ __html: record.venue || '' }}
+        />
+      ) : <span dangerouslySetInnerHTML={{ __html: record.venue || '' }} />}
+    </p>
     {'advisor' in record && record.advisor && <p className="mb-6 text-sm text-neutral-500"><strong>Advisor:</strong> {record.advisor}</p>}
     {record.collection === 'selected_projects' && record.excerpt && <p className="mb-8 leading-relaxed text-neutral-600">{record.excerpt}</p>}
     <div className="research-body space-y-5 leading-relaxed text-neutral-600" dangerouslySetInnerHTML={{ __html: record.body }} />
