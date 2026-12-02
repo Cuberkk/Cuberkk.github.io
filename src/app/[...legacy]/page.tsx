@@ -16,7 +16,12 @@ function getRecord(segments: string[]) {
 }
 export async function generateMetadata({ params }: { params: Promise<{ legacy: string[] }> }): Promise<Metadata> {
   const record = getRecord((await params).legacy);
-  return { title: record?.title.replace(/<[^>]+>/g, ''), description: record?.excerpt || undefined };
+  if (!record) return {};
+  return {
+    title: record.title.replace(/<[^>]+>/g, ''),
+    description: record.excerpt || undefined,
+    alternates: { canonical: `${record.permalink}/` },
+  };
 }
 export default async function ResearchDetail({ params }: { params: Promise<{ legacy: string[] }> }) {
   const record = getRecord((await params).legacy);

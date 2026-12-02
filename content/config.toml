@@ -1,5 +1,6 @@
 [site]
 title = "Kaiwen Zuo"
+homepage_title = "Kaiwen Zuo | Case Western Reserve University (CWRU)"
 description = "Ph.D. candidate in Electrical Engineering at Case Western Reserve University. Research in differentiable simulation, vision-based sensing, and soft robotics."
 favicon = "/favicon.svg"
 last_updated = "November 3, 2026"

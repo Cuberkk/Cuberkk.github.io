@@ -6,6 +6,7 @@ import type { I18nConfig } from '@/types/i18n';
 export interface SiteConfig {
   site: {
     title: string;
+    homepage_title?: string;
     description: string;
     favicon: string;
     last_updated?: string;
@@ -119,4 +120,10 @@ export function getConfig(locale?: string): SiteConfig {
     console.error('Error loading config:', error);
     throw new Error('Failed to load configuration');
   }
+}
+
+export function getPageSlugs(): string[] {
+  return getConfig().navigation
+    .filter((nav) => nav.type === 'page' && nav.target !== 'about')
+    .map((nav) => nav.target);
 }

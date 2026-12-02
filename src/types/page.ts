@@ -2,6 +2,7 @@ export interface BasePageConfig {
     type: 'about' | 'publication' | 'card' | 'text';
     title: string;
     description?: string;
+    meta_description?: string;
 }
 
 export interface PublicationPageConfig extends BasePageConfig {

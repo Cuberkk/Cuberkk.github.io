@@ -6,6 +6,7 @@ import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import { SITE_URL } from '@/lib/site-url.mjs';
 import type { SiteConfig } from '@/lib/config';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: config.site.title,
       template: `%s | ${config.site.title}`,
     },
-    metadataBase: new URL("https://Cuberkk.github.io"),
+    metadataBase: new URL(SITE_URL),
     description: config.site.description,
     keywords: [config.author.name, 'PhD', 'Research', config.author.institution],
     authors: [{ name: config.author.name }],
