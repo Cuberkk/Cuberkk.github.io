@@ -35,7 +35,7 @@ export default async function ResearchDetail({ params }: { params: Promise<{ leg
     <Link href={back} className="mb-8 inline-block text-xs font-semibold text-accent-dark dark:text-accent">← {record.kind === 'publication' ? 'Publications' : record.collection === 'selected_projects' ? 'Projects' : 'Experience'}</Link>
     <p className="mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-accent-dark dark:text-accent">{record.collection.replace('_', ' ')}</p>
     <h1 className="mb-4 font-serif text-3xl font-bold leading-tight text-primary sm:text-4xl" dangerouslySetInnerHTML={{ __html: record.title }} />
-    <p className={isReviewer ? 'mb-8 text-lg font-medium text-neutral-600' : 'mb-8 text-sm text-neutral-500'}>
+    <p className={cardId ? 'mb-8 text-lg font-medium text-neutral-600' : 'mb-8 text-sm text-neutral-500'}>
       {venueUrl ? (
         <a
           href={venueUrl}

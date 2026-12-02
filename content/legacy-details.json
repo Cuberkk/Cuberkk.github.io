@@ -128,11 +128,11 @@
     "source": "_teaching/Biorob_2026.md"
   },
   {
-    "title": "Presenter, Human Fusion Institute (HFI) Open House ",
+    "title": "Presenter",
     "collection": "teaching",
     "type": "Presenter",
     "permalink": "/teaching/2025-HFI-open-house",
-    "venue": "CWRU, Electricle Engineering (EE)",
+    "venue": "Human Fusion Institute (HFI) Open House<br>CWRU, Electrical Engineering (EE)",
     "date": "2025-10-18",
     "location": "Cleveland, OH, US",
     "category": "leadership",
@@ -141,25 +141,25 @@
     "source": "_teaching/HFI_Demo.md"
   },
   {
-    "title": "Teaching Assistant, ECSE 246: Signal and System",
+    "title": "Teaching Assistant",
     "collection": "teaching",
     "type": "Undergraduate level",
     "permalink": "/teaching/2025Fall",
-    "venue": "<strong>CWRU</strong>, Electrical, Computer and Systems Engineering (ECSE)",
+    "venue": "ECSE 246: Signal and System<br><strong>CWRU</strong>, Electrical, Computer and Systems Engineering (ECSE)",
     "startdate": "2025-08-27",
     "enddate": "2025-12-15",
     "location": "Cleveland, OH, US",
     "category": "teaching",
-    "body": "Led recitation section and office hours for a class of <strong>75</strong> students. Also served as a grader for exams.\n<iframe class=\"aspect-video w-full rounded-xl\" src=\"https://www.youtube-nocookie.com/embed/A6idGhzufQ8\" title=\"2026 Fall ECSE 246 teaching demo\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"encrypted-media; picture-in-picture\" allowfullscreen></iframe>\n<p><a href=\"https://youtu.be/A6idGhzufQ8\">Watch on YouTube</a></p>",
+    "body": "<p>Led recitation section and office hours for a class of <strong>75</strong> students. Also served as a grader for exams.</p>\n<iframe class=\"aspect-video w-full rounded-xl\" src=\"https://www.youtube-nocookie.com/embed/A6idGhzufQ8\" title=\"2026 Fall ECSE 246 teaching demo\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"encrypted-media; picture-in-picture\" allowfullscreen></iframe>\n<p><a href=\"https://youtu.be/A6idGhzufQ8\">Watch on YouTube</a></p>",
     "kind": "teaching",
     "source": "_teaching/2025Fall.md"
   },
   {
-    "title": "Coordinator, <a href=\"https://enhanced-telerobotics.github.io/index.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"hover:underline\">ERIE lab</a> tour",
+    "title": "Coordinator",
     "collection": "teaching",
     "type": "Coordinator",
     "permalink": "/teaching/2025-bay-student-visit",
-    "venue": "CWRU, Electricle Engineering (EE)",
+    "venue": "<a href=\"https://enhanced-telerobotics.github.io/index.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-accent-dark underline underline-offset-4 dark:text-accent\">ERIE lab</a> tour<br>CWRU, Electrical Engineering (EE)",
     "date": "2025-06-18",
     "location": "Cleveland, OH, US",
     "category": "leadership",
@@ -194,11 +194,11 @@
     "source": "_teaching/cwru_uro_2025.md"
   },
   {
-    "title": "Grader, EMAE 350 & EMAE 351",
+    "title": "Grader",
     "collection": "teaching",
     "type": "Undergraduate level",
     "permalink": "/teaching/2023Fall",
-    "venue": "<strong>CWRU</strong>, Mechanical & Aerospace Engineering (EMAE)",
+    "venue": "EMAE 350 &amp; EMAE 351<br><strong>CWRU</strong>, Mechanical &amp; Aerospace Engineering (EMAE)",
     "startdate": "2023-08-27",
     "enddate": "2023-12-15",
     "location": "Cleveland, OH, US",
