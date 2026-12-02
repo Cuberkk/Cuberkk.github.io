@@ -150,7 +150,7 @@
     "enddate": "2025-12-15",
     "location": "Cleveland, OH, US",
     "category": "teaching",
-    "body": "Led recitation section and office hours for a class of <strong>75</strong> students. Also served as a grader for exams.\n<p><a href=\"/files/teaching_demo/KW_26Fall_ECSE246.mp4\">2026 Fall ECSE 246 teaching demo</a></p>",
+    "body": "Led recitation section and office hours for a class of <strong>75</strong> students. Also served as a grader for exams.\n<iframe class=\"aspect-video w-full rounded-xl\" src=\"https://www.youtube-nocookie.com/embed/A6idGhzufQ8\" title=\"2026 Fall ECSE 246 teaching demo\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"encrypted-media; picture-in-picture\" allowfullscreen></iframe>\n<p><a href=\"https://youtu.be/A6idGhzufQ8\">Watch on YouTube</a></p>",
     "kind": "teaching",
     "source": "_teaching/2025Fall.md"
   },
