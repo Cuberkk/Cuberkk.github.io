@@ -86,6 +86,22 @@
     "source": "_selected_projects/Tonometry_clinident.md"
   },
   {
+    "title": "Reviewer, <em>Intelligent Unmanned Technologies and Systems</em>",
+    "collection": "academic_service",
+    "permalink": "/teaching/2026-iuts",
+    "venue": "Intelligent Unmanned Technologies and Systems",
+    "body": "Reviewed <strong>two</strong> journal submissions.",
+    "kind": "service"
+  },
+  {
+    "title": "Reviewer, <em>IEEE Robotics and Automation Letters</em>",
+    "collection": "academic_service",
+    "permalink": "/teaching/2026-ral",
+    "venue": "IEEE Robotics and Automation Letters",
+    "body": "Reviewed <strong>one</strong> journal submission.",
+    "kind": "service"
+  },
+  {
     "title": "Reviewer, <em>IEEE Transactions on Instrumentation and Measurement</em>",
     "collection": "teaching",
     "type": "Reviewer",
@@ -134,7 +150,7 @@
     "enddate": "2025-12-15",
     "location": "Cleveland, OH, US",
     "category": "teaching",
-    "body": "Led recitation section and office hours for a class of <strong>75</strong> students. Also served as a grader for exams.",
+    "body": "Led recitation section and office hours for a class of <strong>75</strong> students. Also served as a grader for exams.\n<p><a href=\"/files/teaching_demo/KW_26Fall_ECSE246.mp4\">2026 Fall ECSE 246 teaching demo</a></p>",
     "kind": "teaching",
     "source": "_teaching/2025Fall.md"
   },

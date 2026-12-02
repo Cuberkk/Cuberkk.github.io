@@ -34,6 +34,7 @@ export interface Publication {
   arxivId?: string;
   pmid?: string;
   url?: string;
+  ieeeUrl?: string;
   code?: string;
   pdfUrl?: string;
   projectUrl?: string;

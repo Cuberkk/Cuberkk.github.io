@@ -30,6 +30,7 @@ export default function PublicationCard({ publication: pub, index }: { publicati
           <p className="text-sm leading-relaxed text-neutral-500">{pub.authors.map((author, i) => <span key={`${author.name}-${i}`}><span className={author.isHighlighted ? 'font-semibold text-primary underline decoration-accent/60 underline-offset-4' : ''}>{author.name}</span>{author.isCorresponding && <sup>*</sup>}{i < pub.authors.length - 1 ? ', ' : ''}</span>)}</p>
           {pub.description && <p className="mt-3 text-sm leading-relaxed text-neutral-500">{pub.description}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-accent-dark dark:text-accent">
+            {pub.ieeeUrl && <a href={pub.ieeeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">IEEE Xplore <ArrowUpRight size={12} aria-hidden="true" /></a>}
             {(pub.pdfUrl || pub.url) && <a href={pub.pdfUrl || pub.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">Paper <ArrowUpRight size={12} aria-hidden="true" /></a>}
             {pub.code && <a href={pub.code} target="_blank" rel="noopener noreferrer" className="hover:text-primary">Code ↗</a>}
             {pub.projectUrl && <Link href={pub.projectUrl} className="hover:text-primary">Project →</Link>}

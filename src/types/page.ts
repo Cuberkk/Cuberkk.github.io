@@ -18,6 +18,7 @@ export interface CardItem {
     section?: string;
     title: string;
     subtitle?: string;
+    subtitleLink?: string;
     date?: string;
     content?: string;
     tags?: string[];
