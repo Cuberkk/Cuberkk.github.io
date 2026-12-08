@@ -1,4 +1,4 @@
-- **Programming:** Python (Nvidia Warp, PyTorch, Taichi, OpenCV, Open3D), C++, MATLAB, Git.
+- **Programming:** Python (**NVIDIA Warp**, PyTorch, Taichi, OpenCV, Open3D), C++, MATLAB, Git.
 - **Robotics & Simulation:** ROS 2, SOFA, Abaqus, Finite Element Analysis (FEA), Extended Position-Based Dynamics (XPBD).
 - **Mechanical Design & Fabrication:** SolidWorks, Onshape, AutoCAD, 3D printing (FDM, SLA), soft robotic design and fabrication.
 - **Control & Instrumentation:** Closed-loop control, fluidic actuation systems, Arduino-based prototyping.
