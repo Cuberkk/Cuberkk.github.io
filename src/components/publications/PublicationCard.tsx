@@ -33,6 +33,7 @@ export default function PublicationCard({ publication: pub, index }: { publicati
             {pub.ieeeUrl && <a href={pub.ieeeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">IEEE Xplore <ArrowUpRight size={12} aria-hidden="true" /></a>}
             {(pub.pdfUrl || pub.url) && <a href={pub.pdfUrl || pub.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">Paper <ArrowUpRight size={12} aria-hidden="true" /></a>}
             {pub.code && <a href={pub.code} target="_blank" rel="noopener noreferrer" className="hover:text-primary">Code ↗</a>}
+            {pub.posterUrl && <a href={pub.posterUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">Poster <ArrowUpRight size={12} aria-hidden="true" /></a>}
             {pub.projectUrl && <Link href={pub.projectUrl} className="hover:text-primary">Project →</Link>}
           </div>
         </div>

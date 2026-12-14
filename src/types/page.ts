@@ -24,6 +24,7 @@ export interface CardItem {
     content?: string;
     tags?: string[];
     link?: string;
+    posterUrl?: string;
     image?: string;
     logo?: string;
 }

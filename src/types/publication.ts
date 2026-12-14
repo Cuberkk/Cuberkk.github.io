@@ -37,6 +37,7 @@ export interface Publication {
   ieeeUrl?: string;
   code?: string;
   pdfUrl?: string;
+  posterUrl?: string;
   projectUrl?: string;
   tags: string[];
   keywords?: string[];

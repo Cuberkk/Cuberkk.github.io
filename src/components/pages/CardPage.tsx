@@ -57,7 +57,12 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                 {item.subtitle && <p className="mt-2 text-sm font-medium text-accent-dark dark:text-accent"><LabLinkedText text={item.subtitle} /></p>}
                                 {item.content && <div className="mt-3 text-sm leading-relaxed text-neutral-600"><ReactMarkdown components={cardMarkdownComponents}>{item.content}</ReactMarkdown></div>}
                                 {item.tags && item.tags.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{item.tags.map(tag => <span key={tag} className="rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-[11px] text-neutral-500 dark:border-white/10">{tag}</span>)}</div>}
-                                {item.link && <Link href={item.link} className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent-dark dark:text-accent">Explore project <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
+                                {(item.posterUrl || item.link) && (
+                                    <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-accent-dark dark:text-accent">
+                                        {item.posterUrl && <a href={item.posterUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-primary">Poster <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>}
+                                        {item.link && <Link href={item.link} className="inline-flex items-center gap-1 hover:text-primary">Explore project <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </article>

@@ -88,6 +88,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       url: tags.url,
       ieeeUrl: tags.ieee,
       pdfUrl: tags.pdf,
+      posterUrl: tags.poster,
       projectUrl: tags.project,
       code: tags.code,
       abstract: cleanBibTeXString(tags.abstract),
@@ -96,7 +97,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'project', 'pdf', 'ieee']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'project', 'poster', 'pdf', 'ieee']),
     };
 
     // Clean up undefined fields
