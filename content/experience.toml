@@ -33,6 +33,17 @@ tags = ["Education"]
 logo = "/logos/hust.png"
 
 [[items]]
+title = "Conference Reviewer"
+subtitle = "IEEE International Conference on Soft Robotics (RoboSoft27)"
+subtitleLink = "https://robosoft27.com/"
+date = "Dec 2026"
+content = "Reviewed **one** conference submission."
+section = "Academic Service"
+tags = ["Academic Service"]
+link = "/teaching/2026-robosoft"
+logo = "/logos/roso27_logo.webp"
+
+[[items]]
 title = "Journal Reviewer"
 subtitle = "Intelligent Unmanned Technologies and Systems"
 subtitleLink = "https://ojs.bonviewpress.com/index.php/IUTS/index"
@@ -74,7 +85,7 @@ content = "Reviewed **one** conference submission."
 section = "Academic Service"
 tags = ["Academic Service"]
 link = "/teaching/2026-biorob"
-logo = "/logos/ieee.png"
+logo = "/logos/biorob26_logo.svg"
 
 [[items]]
 title = "Presenter, Human Fusion Institute (HFI) Open House"
@@ -115,7 +126,7 @@ content = "Reviewed **three** conference submissions."
 section = "Academic Service"
 tags = ["Academic Service"]
 link = "/teaching/2025-telepresence"
-logo = "/logos/ieee.png"
+logo = "/logos/ieee-telepresence.webp"
 
 [[items]]
 title = "Undergraduate Research Proposal Reviewer"

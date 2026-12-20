@@ -88,6 +88,14 @@
   {
     "title": "Reviewer",
     "collection": "academic_service",
+    "permalink": "/teaching/2026-robosoft",
+    "venue": "IEEE International Conference on Soft Robotics (RoboSoft27)",
+    "body": "Reviewed <strong>one</strong> conference submission.",
+    "kind": "service"
+  },
+  {
+    "title": "Reviewer",
+    "collection": "academic_service",
     "permalink": "/teaching/2026-iuts",
     "venue": "Intelligent Unmanned Technologies and Systems",
     "body": "Reviewed <strong>two</strong> journal submissions.",
