@@ -9,7 +9,6 @@ export interface SiteConfig {
     homepage_title?: string;
     description: string;
     favicon: string;
-    last_updated?: string;
   };
   author: {
     name: string;

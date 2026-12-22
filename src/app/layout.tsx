@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { spawnSync } from 'node:child_process';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
@@ -8,6 +9,10 @@ import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import { SITE_URL } from '@/lib/site-url.mjs';
 import type { SiteConfig } from '@/lib/config';
+
+// Builds without Git metadata (e.g. Docker) use the build time.
+const commit = spawnSync('git', ['log', '-1', '--format=%ct'], { encoding: 'utf8' });
+const lastUpdated = commit.status === 0 ? Number(commit.stdout.trim()) * 1000 : Date.now();
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getConfig();
@@ -95,23 +100,19 @@ function buildLocalizedConfigMaps(
 ): {
   navigationByLocale: Record<string, SiteConfig['navigation']>;
   siteTitleByLocale: Record<string, string>;
-  lastUpdatedByLocale: Record<string, string | undefined>;
 } {
   const navigationByLocale: Record<string, SiteConfig['navigation']> = {};
   const siteTitleByLocale: Record<string, string> = {};
-  const lastUpdatedByLocale: Record<string, string | undefined> = {};
 
   for (const locale of locales) {
     const localizedConfig = getConfig(locale);
     navigationByLocale[locale] = localizedConfig.navigation;
     siteTitleByLocale[locale] = localizedConfig.site.title;
-    lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
   }
 
   return {
     navigationByLocale,
     siteTitleByLocale,
-    lastUpdatedByLocale,
   };
 }
 
@@ -127,7 +128,6 @@ export default function RootLayout({
   const {
     navigationByLocale,
     siteTitleByLocale,
-    lastUpdatedByLocale,
   } = buildLocalizedConfigMaps(targetLocales);
 
   return (
@@ -175,11 +175,7 @@ export default function RootLayout({
             <main id="main-content" className="min-h-screen pt-16 lg:pt-20">
               {children}
             </main>
-            <Footer
-              lastUpdated={config.site.last_updated}
-              lastUpdatedByLocale={lastUpdatedByLocale}
-              defaultLocale={runtimeI18n.defaultLocale}
-            />
+            <Footer lastUpdated={lastUpdated} />
           </LocaleProvider>
         </ThemeProvider>
       </body>
