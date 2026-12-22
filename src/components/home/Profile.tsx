@@ -72,7 +72,10 @@ export default function Profile({ author, social, researchInterests, education }
           </ul>
         </div>}
       </div>
-      <Link href="/cv/" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent-dark hover:text-primary dark:text-accent">Curriculum Vitae <ArrowUpRight size={13} aria-hidden="true" /></Link>
+      <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs font-semibold text-accent-dark dark:text-accent">
+        <Link href="/resume/" className="inline-flex items-center gap-1.5 hover:text-primary">Resume <ArrowUpRight size={13} aria-hidden="true" /></Link>
+        <Link href="/cv/" className="inline-flex items-center gap-1.5 hover:text-primary">Curriculum Vitae <ArrowUpRight size={13} aria-hidden="true" /></Link>
+      </div>
     </aside>
   );
 }

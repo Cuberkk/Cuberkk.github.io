@@ -57,6 +57,12 @@ target = "experience"
 href = "/experience"
 
 [[navigation]]
+title = "Resume"
+type = "page"
+target = "resume"
+href = "/resume"
+
+[[navigation]]
 title = "CV"
 type = "page"
 target = "cv"

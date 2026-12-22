@@ -24,7 +24,13 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                     {config.description}
                 </p>
             )}
-            {config.title === "Curriculum Vitae" && <iframe src="/files/Kaiwen_Zuo_cv.pdf" title="Kaiwen Zuo curriculum vitae" className="mb-8 h-[800px] w-full rounded-xl border border-neutral-200 bg-white" />}
+            {config.pdf && (
+                <iframe
+                    src={config.pdf}
+                    title={`Kaiwen Zuo ${config.title}`}
+                    className="mb-8 h-[800px] w-full rounded-xl border border-neutral-200 bg-white"
+                />
+            )}
             <div className="text-neutral-700 dark:text-neutral-600 leading-relaxed">
                 <ReactMarkdown
                     components={{
@@ -38,6 +44,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                         a: ({ ...props }) => (
                             <a
                                 {...props}
+                                download={config.pdf && props.href === config.pdf ? true : undefined}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-accent-dark dark:text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
