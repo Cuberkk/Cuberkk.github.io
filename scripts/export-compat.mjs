@@ -8,7 +8,6 @@ const aliases = {
   'about.html': '/',
   'selected_projects/index.html': '/projects/',
   'teaching/index.html': '/experience/',
-  'resume.html': '/resume/',
 };
 for (const [filename, destination] of Object.entries(aliases)) {
   const target = path.join('out', filename);
